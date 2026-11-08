@@ -160,7 +160,7 @@
   <div class="wrap site-inner">
     <a class="brand" href="index.html" aria-label="Prism home">
       <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L28 26 L4 26 Z" fill="none" stroke="#35b6c9" stroke-width="2.5"/><path d="M16 4 L16 26 L4 26 Z" fill="#f2a81d" opacity="0.85"/></svg>
-      PRISM <span class="ver">v0.2.6</span>
+      PRISM <span class="ver">v0.2.7</span>
     </a>
     <nav class="main">
       <a href="index.html#story">Story</a>
@@ -187,10 +187,25 @@
   <section class="block wrap" aria-label="Prism change log">
     <div class="board">
 
+      <article class="bulletin" id="v027">
+        <div class="b-meta">
+          <span class="date">6 November 2026</span>
+          <span class="latest">Latest</span>
+        </div>
+        <h3><span class="v">v0.2.7</span> — menus fire on the release</h3>
+        <p>Keith found this one at the exhibit desk, on the build pictured across this site: under v0.2.6, picking a menu item depended on a <b>chain of polled mouse packets</b> — the press that opened the menu had to be seen in one packet, the item press hit-tested from the position riding in another — and nothing at all listened for the <b>release</b>. On the real path, release packets go missing, so his press-drag-release on <b>Demo Program</b> twice fired nothing at all — and once, a click fired the <b>wrong item</b>, because the position had been sampled mid-travel instead of where the gesture ended. v0.2.7 rebuilds menu selection around a single rule: <b>a menu fires where the gesture ends.</b></p>
+        <ul>
+          <li><b>Selection is decided at the release:</b> Prism’s main loop already polls the mouse state every tick — current button, current position, one snapshot. v0.2.7 derives the release edge from that polled state, so no packet arrival is ever trusted: a poll can only be late, never lost — and the fire position is, by construction, the position at the moment of release.</li>
+          <li><b>A browse highlight, new in this build:</b> while a menu is open, the row under the pointer is painted in the accent treatment as you browse, and the previous row is restored as you move on. For the record: v0.2.6 had no browse highlight to preserve — this one is new, and the build log says so.</li>
+          <li><b>Menu behaviour, completed:</b> releasing on the open menu’s own title latches it; releasing on another title switches menus, latched; releasing anywhere else dismisses, firing nothing. A press is never a selection anymore. The desktop-icon and directory double-click path is deliberately unchanged.</li>
+          <li><b>Verification (rig, director-driven, 4 November):</b> one scripted press-drag-release fires <b>Demo Program</b> first try — the fault’s own gesture — with the item highlighted mid-drag; Shell Window, the File and View menus and the dismiss case all pass, and the v0.2.6 regression set re-passes. One honest limit, stated in the build log: the rig’s director synthesizes perfect packets, so it proves the geometry and the absence of regressions — the lost-release fault itself can only be proven fixed at the desk, on the real mouse path.</li>
+          <li><b>Installed in the exhibit 6 November 2026:</b> the exhibit now runs <b>Prism 0.2.7</b> (build: <code>dist/prism</code> 18,804 bytes, md5 <code>92dc622e…</code>). The screenshots across this site remain the v0.2.6 “Tiles” captures of 6 November — the desktop they picture is unchanged; what changed is how its menus answer the mouse.</li>
+        </ul>
+      </article>
+
       <article class="bulletin" id="combined-20261103">
         <div class="b-meta">
           <span class="date">3 November 2026 — night</span>
-          <span class="latest">Latest</span>
         </div>
         <h3>One night, four versions — the combined exhibit update</h3>
         <p>The day’s four builds — <b>v0.2.3, v0.2.4, v0.2.5 and v0.2.6</b>, each verified on the test rig on its own — were installed into the live exhibit as <b>one combined update</b>, so the machine Keith actually uses rebooted once and woke up with all of it: the exhibit now runs <b>Prism 0.2.6</b> (binary 18,056 bytes). The entries below carry each version’s detail; this one carries the parts that belong to the machine, not to any single version.</p>
@@ -372,7 +387,7 @@
     <p class="credit">Prism is a gift to the CoCo community from <b>Keith Clark</b> of Rodney, Ontario — designed and built with <b>Muse</b>.</p>
     <div class="fine">
       <p>Prism is an original work. It is functionally inspired by the classic graphical desktops of the 1980s, and is not affiliated with, endorsed by, or connected to Apple Inc. or Tandy / Radio Shack.</p>
-      <p>NitrOS-9 and EOU are the work of the NitrOS-9 project community. Screenshots show the current build (v0.2.6), captured in MAME on 6 November 2026.</p>
+      <p>NitrOS-9 and EOU are the work of the NitrOS-9 project community. Screenshots show v0.2.6, captured in MAME on 6 November 2026; the exhibit now runs v0.2.7.</p>
     </div>
   </div>
 </footer>
